@@ -41,6 +41,8 @@ static mpc_ast_t *_parse_dbc_file_by_handle(const char *name, FILE *handle);
 	X(sigtype,              "sigtype")\
 	X(sigval,               "sigval")\
 	X(whatever,             "whatever")\
+	X(val_table_item,       "val_table_item")\
+	X(val_table,            "val_table")\
 	X(values,               "values")\
 	X(val_item,             "val_item")\
 	X(val,                  "val")\
@@ -93,7 +95,9 @@ static const char *dbc_grammar =
 " whatever             : (<ident>|<string>|<integer>|<float>) ; \n"
 " bs                   : \"BS_\" <s>* ':' <s>* <n>+ ; "
 " types                : <s>* <ident> (<whatever>|<s>)+ ';' <n> ; \n"
-" values               : \"VAL_TABLE_\" (<whatever>|<s>)* ';' <n> ; \n"
+" val_table_item       : <integer> <s>+ <string> <s>+; \n"
+" val_table            : \"VAL_TABLE_\" <s>+ <name> <s>+ <val_table_item>* ';' <n> ; \n"
+" values               : <val_table>* ; \n"
 " val_cnt              : <integer> ; \n"
 " val_name             : <string> ; \n"
 " val_index            : <integer> ; \n"
@@ -117,7 +121,7 @@ static const char *dbc_grammar =
 "                        |    <comment_string> "
 "                        ) <s>* ';' <n> ;\n "
 " comments              : <comment>* ; "
-" dbc       : <version> <symbols> <bs> <ecus> <values>* <n>* <messages> <comments> <sigval>* <attribute_definition>* <attribute_value>* <vals> <mul_vals>  ; \n" ;
+" dbc       : <version> <symbols> <bs> <ecus> <values> <n>* <messages> <comments> <sigval>* <attribute_definition>* <attribute_value>* <vals> <mul_vals>  ; \n" ;
 
 const char *parse_get_grammar(void)
 {
